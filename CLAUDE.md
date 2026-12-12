@@ -94,8 +94,11 @@ check for an active issue. If none, run issue-workflow Phase 1 first.
 | Test conventions | `docs/guides/contributor-guide.md` | §Build and Test |
 | Domain model & capability tags | `docs/guides/consumer-guide.md` | §What It Owns |
 | REST APIs | `docs/guides/consumer-guide.md` | §REST APIs |
+| Anti-patterns | `docs/guides/contributor-guide.md` | §Anti-patterns |
+| Web UI views & panels | `docs/guides/consumer-guide.md` | §Web UI |
+| Key services | `docs/guides/consumer-guide.md` | §Key Services |
+| Dependencies | `docs/guides/consumer-guide.md` | §Dependencies |
 | AML use case rationale | `../parent/docs/use-case-analysis.md` | §8.2 |
-| AML deep-dive | `../parent/docs/repos/casehub-aml.md` | — |
 
 ---
 
@@ -106,8 +109,6 @@ mvn install -DskipTests -q              # install all modules
 mvn verify                               # full test suite
 mvn verify -pl app -am                   # app module only
 ```
-
-**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.
 
 **GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`
 
@@ -125,7 +126,6 @@ This is an application, not a framework. If the capability requires knowledge of
 financial crime, AML regulation, or SAR filing, it belongs here. If it is purely
 about cases, commitments, trust, or audit records, it belongs in the foundation.
 
----
 
 ---
 

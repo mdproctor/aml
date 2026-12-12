@@ -60,19 +60,27 @@ documentation_index:
 - topic: REST APIs
   document: docs/guides/consumer-guide.md
   section: §REST APIs
+- topic: Anti-patterns
+  document: docs/guides/contributor-guide.md
+  section: §Anti-patterns
+- topic: Web UI views & panels
+  document: docs/guides/consumer-guide.md
+  section: §Web UI
+- topic: Key services
+  document: docs/guides/consumer-guide.md
+  section: §Key Services
+- topic: Dependencies
+  document: docs/guides/consumer-guide.md
+  section: §Dependencies
 - topic: AML use case rationale
   document: ../parent/docs/use-case-analysis.md
   section: §8.2
-- topic: AML deep-dive
-  document: ../parent/docs/repos/casehub-aml.md
-  section: —
 build:
   commands:
   - 'mvn install -DskipTests -q              # install all modules'
   - 'mvn verify                               # full test suite'
   - 'mvn verify -pl app -am                   # app module only'
   notes:
-  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
   - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
   - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
   - '**Multi-module scoping:** `-pl <module> -am`. With `-Dtest=ClassName`, add `-Dsurefire.failIfNoSpecifiedTests=false`.'
@@ -84,8 +92,7 @@ repo_sections:
 
     about cases, commitments, trust, or audit records, it belongs in the foundation.
 
-
-    ---'
+    '
 critical_gotchas:
 - '**Single PU architecture (aml#10).** All entities on the default PU. Named datasources are aliases for Flyway V-number
   isolation only. Do NOT create a named PU.'
