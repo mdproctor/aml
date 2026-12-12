@@ -1,0 +1,105 @@
+name: casehub-aml
+stack: Java 21 (on Java 26 JVM), Quarkus 3.39.3
+github: casehubio/aml
+work_tracking: true
+routing:
+- artifact: adr
+  destination: project
+  notes: '`docs/adr/` — promoted at epic close'
+- artifact: specs
+  destination: project
+  notes: '`docs/specs/` — promoted at epic close'
+- artifact: blog
+  destination: project
+  notes: '`docs/blog/` — promoted at work end'
+- artifact: plans
+  destination: workspace
+  notes: stay permanently
+- artifact: design journal
+  destination: workspace
+  notes: JOURNAL.md stays permanently
+- artifact: snapshots
+  destination: workspace
+  notes: stay permanently
+- artifact: handover
+  destination: workspace
+documentation_index:
+- topic: Architecture & layer design
+  document: ARC42STORIES.MD
+  section: §4 Solution Strategy, §9.4 Layer Entries
+- topic: Module structure
+  document: docs/guides/contributor-guide.md
+  section: §Internal Architecture
+- topic: Foundation layers
+  document: docs/guides/contributor-guide.md
+  section: §Foundation Layers
+- topic: Investigation case plan
+  document: docs/guides/contributor-guide.md
+  section: §Investigation CasePlanModel
+- topic: Worker architecture
+  document: docs/guides/contributor-guide.md
+  section: §Worker Architecture
+- topic: Trust routing config
+  document: docs/guides/contributor-guide.md
+  section: §Trust Routing Configuration
+- topic: Flyway migration layout
+  document: docs/guides/contributor-guide.md
+  section: §Flyway Migration Layout
+- topic: Oversight gate architecture
+  document: docs/guides/contributor-guide.md
+  section: §Oversight Gate Architecture
+- topic: CBR integration
+  document: docs/guides/contributor-guide.md
+  section: §CBR Integration
+- topic: Test conventions
+  document: docs/guides/contributor-guide.md
+  section: §Build and Test
+- topic: Domain model & capability tags
+  document: docs/guides/consumer-guide.md
+  section: §What It Owns
+- topic: REST APIs
+  document: docs/guides/consumer-guide.md
+  section: §REST APIs
+- topic: AML use case rationale
+  document: ../parent/docs/use-case-analysis.md
+  section: §8.2
+- topic: AML deep-dive
+  document: ../parent/docs/repos/casehub-aml.md
+  section: —
+build:
+  commands:
+  - 'mvn install -DskipTests -q              # install all modules'
+  - 'mvn verify                               # full test suite'
+  - 'mvn verify -pl app -am                   # app module only'
+  notes:
+  - '**Versions:** Quarkus `3.39.3`, casehub `0.4-SNAPSHOT`. Bump together across all repos.'
+  - '**GitHub Packages:** `server-id: github` at `https://maven.pkg.github.com/casehubio/*`'
+  - '**Use `mvn` not `./mvnw`** — wrapper not configured.'
+  - '**Multi-module scoping:** `-pl <module> -am`. With `-Dtest=ClassName`, add `-Dsurefire.failIfNoSpecifiedTests=false`.'
+repo_sections:
+- title: Application Layer Rule
+  content: 'This is an application, not a framework. If the capability requires knowledge of
+
+    financial crime, AML regulation, or SAR filing, it belongs here. If it is purely
+
+    about cases, commitments, trust, or audit records, it belongs in the foundation.
+
+
+    ---'
+critical_gotchas:
+- '**Single PU architecture (aml#10).** All entities on the default PU. Named datasources are aliases for Flyway V-number
+  isolation only. Do NOT create a named PU.'
+- '**Extend `JpaLedgerEntry`, not `LedgerEntry`.** `LedgerEntry` is `@MappedSuperclass` — extending it directly duplicates
+  columns into silent bad INSERTs.'
+- '**Flyway V3000+ range.** AML engine-ledger uses V3000+ to avoid qhorus collisions.'
+- '**`casehub.ledger.hash-chain.enabled=false` in tests.** H2 lacks row-level locking for Merkle chains.'
+- '**Drain investigations to completion in tests.** Poll status to `COMPLETED` before test returns — pending Quartz jobs contaminate
+  subsequent tests.'
+- '**`CbrCaseRetainObserver` excluded in both main and test properties.** AML uses domain-specific retain with `CaseProfile`
+  feature extraction.'
+- '**`LeastLoadedAgentStrategy` excluded in both main and test properties.** AML uses composable strategy for trust-weighted
+  routing.'
+- '**Gate approval before attestation wait.** Workers returning `PlannedAction` block at gate — call `awaitAndApproveGate()`
+  BEFORE waiting for attestations, or deadlock.'
+repo_key: aml
+project_type: java
