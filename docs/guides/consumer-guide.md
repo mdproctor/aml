@@ -291,7 +291,7 @@ casehub-aml
   -> casehub-engine-persistence-memory  (in-memory engine repos for dev/test)
   -> casehub-ledger               (Merkle audit, FinCEN evidence chain, GDPR erasure, trust scoring)
   -> casehub-work                 (compliance officer WorkItem, 30-day SLA, escalation)
-  -> casehub-work-engine-adapter  (ActionGateWorkItemHandler + WorkItemLifecycleAdapter for oversight gate)
+  -> casehub-engine-work-adapter  (ActionGateWorkItemHandler + WorkItemLifecycleAdapter for oversight gate)
   -> casehub-qhorus               (COMMAND/RESPONSE per specialist agent, commitment lifecycle)
   -> casehub-neocortex-memory-api (CaseMemoryStore interface)
   -> casehub-neocortex-memory     (runtime memory implementation)
@@ -320,7 +320,7 @@ This is an application, not a framework. The following belong in foundation modu
 - Notification routing (Slack, Teams) -- **casehub-connectors**
 - Entity memory store -- **casehub-neocortex**
 - CBR case memory store -- **casehub-neocortex** (cbr module)
-- Oversight gate mechanics -- **casehub-work-engine-adapter**
+- Oversight gate mechanics -- **casehub-engine-work-adapter**
 - Content sanitisation -- **casehub-ledger** (`ContentSanitiser`)
 
 If a capability requires knowledge of financial crime, AML regulation, or SAR filing, it belongs here. If it is purely about cases, commitments, trust, or audit records, it belongs in the foundation.
